@@ -53,21 +53,15 @@ def make_cmd_hex(id_str: str, *parts: str) -> str:
     id_str: "01"~"99" 같은 2자리 문자 (ASCII)
     parts : ["V1"] or ["R1"] or ["C1","3"] 처럼 커맨드와 파라미터(문자열)
     반환   : "02 .. 04" 형식의 공백 구분 HEX 문자열
-    
-    프레임 구조: STX + ID + , + CMD + , + [DATA,]... + ETX + BCC + EOT
     """
     if len(id_str) != 2 or not id_str.isdigit():
         raise ValueError("ID는 '01'~'99' 두 자리 숫자 문자열이어야 함")
 
-    # 각 part 뒤에 콤마를 붙여서 연결
-    # 예: ["V1"] -> "V1," / ["C1", "3"] -> "C1,3,"
-    parts_with_comma = ",".join(parts) + ","
-    
     frame_ascii = (
         b"\x02"
         + id_str.encode("ascii")
         + b","
-        + parts_with_comma.encode("ascii")
+        + ",".join(parts).encode("ascii")
         + b"\x03"
     )
     # BCC = STX~ETX까지 바이트 합의 하위 1바이트를 ASCII 2글자(High/Low)로 전송

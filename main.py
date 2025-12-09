@@ -17,7 +17,7 @@ from tcp_pipe_module.tcp_send_module import (
 app = FastAPI()
 
 # 접속 정보
-HOST = "192.168.10.171"
+HOST = "192.168.0.252"
 TCP_PORT = 8000
 
 
